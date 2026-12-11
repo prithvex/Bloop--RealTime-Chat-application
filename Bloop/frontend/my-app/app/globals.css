@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  [data-theme="dark"] {
+    --bg-primary: #0B1020;
+    --bg-secondary: #111827;
+    --bg-elevated: #182235;
+    --border-subtle: #263247;
+    --accent-violet: #8B5CF6;
+    --accent-violet-hover: #7C3AED;
+    --accent-mint: #A7F3D0;
+    --accent-mint-text: #6EE7B7;
+    --text-main: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --bubble-outgoing: #7C3AED;
+    --bubble-outgoing-text: #FFFFFF;
+    --bubble-incoming: #182235;
+    --bubble-incoming-text: #F8FAFC;
+    --status-error: #F87171;
+  }
+
+  [data-theme="light"] {
+    --bg-primary: #F8FAFC;
+    --bg-secondary: #FFFFFF;
+    --bg-elevated: #F1F5F9;
+    --border-subtle: #E2E8F0;
+    --accent-violet: #8B5CF6;
+    --accent-violet-hover: #7C3AED;
+    --accent-mint: #10B981;
+    --accent-mint-text: #059669;
+    --text-main: #0F172A;
+    --text-secondary: #64748B;
+    --text-muted: #94A3B8;
+    --bubble-outgoing: #8B5CF6;
+    --bubble-outgoing-text: #FFFFFF;
+    --bubble-incoming: #FFFFFF;
+    --bubble-incoming-text: #0F172A;
+    --status-error: #EF4444;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+}
+
+/* Custom Minimalist Violet/Mint Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+}
+
+/* Restrained Glass & Violet Glow */
+.violet-glow {
+  box-shadow: 0 0 25px -4px rgba(139, 92, 246, 0.35);
+}
+
+.violet-glow-sm {
+  box-shadow: 0 0 15px -2px rgba(139, 92, 246, 0.25);
+}
+
+.violet-glow-subtle {
+  box-shadow: 0 4px 20px -2px rgba(139, 92, 246, 0.15);
+}
+
+.mint-glow-sm {
+  box-shadow: 0 0 12px 0 rgba(167, 243, 208, 0.4);
+}
+
+/* Animations */
+@keyframes pulseSubtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
